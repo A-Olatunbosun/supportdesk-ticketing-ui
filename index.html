@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SupportDesk</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar-container">
+        <div class="sidebar-top">
+          <p class="logo">SupportDesk</p>
+          <button class="close-button icon-btn">
+            <span class="material-symbols-outlined">close_small</span>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-item-top">
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> grid_view </span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> analytics </span>
+              <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item active">
+              <span class="material-symbols-outlined"> docs </span>
+
+              <span>Tickets</span>
+              <span class="nav-badge">24</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> dock_to_right </span>
+              <span>Workflows</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> group </span>
+              <span>Members</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> settings </span>
+              <span>Settings</span>
+            </a>
+          </div>
+
+          <div class="nav-item-bottom">
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> help </span>
+              <span>Help Center</span>
+            </a>
+
+            <a href="#" class="nav-item">
+              <span class="material-symbols-outlined"> logout </span>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <div class="main-container">
+        <header class="header">
+          <div class="header-content-left">
+            <button
+              class="mobile-menu-toggle icon-btn"
+              id="mobileMenuToggle"
+              aria-label="Toggle menu"
+            >
+              <span class="material-symbols-outlined"> menu </span>
+            </button>
+          </div>
+
+          <div class="header-content-right">
+            <div class="header-actions">
+              <button
+                class="notification-btn icon-btn"
+                aria-label="Notifications"
+              >
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="notification-badge"></span>
+              </button>
+
+              <button class="icon-btn" aria-label="Mail">
+                <span class="material-symbols-outlined">mail</span>
+              </button>
+
+              <button class="icon-btn" aria-label="Apps">
+                <span class="material-symbols-outlined">apps</span>
+              </button>
+            </div>
+
+            <div class="user-profile">
+              <div class="user-avatar">
+                <img src="./images/avatar-pic-1.avif" alt="Steph Johnson" />
+              </div>
+              <div class="user-info">
+                <span class="user-name">Steph Johnson</span>
+                <span class="user-role">Super Admin</span>
+              </div>
+
+              <button class="dropdown-toggle icon-btn" aria-label="User menu">
+                <span class="material-symbols-outlined">
+                  keyboard_arrow_down
+                </span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title">Support Request</h1>
+            <p class="page-description">Manage tickets and track performance</p>
+          </div>
+
+          <!-- Filters Section -->
+          <div class="filters-section">
+            <div class="filter-chips">
+              <button class="chip active">
+                All Tickets
+                <span class="chip-count">24</span>
+              </button>
+
+              <button class="chip">
+                <span class="status-dot status-open"></span>
+                Open
+                <span class="chip-count">8</span>
+              </button>
+
+              <button class="chip">
+                <span class="status-dot status-progress"></span>
+                In Progress
+                <span class="chip-count">6</span>
+              </button>
+
+              <button class="chip">
+                <span class="status-dot status-resolved"></span>
+                Resolved
+                <span class="chip-count">7</span>
+              </button>
+
+              <button class="chip">
+                <span class="status-dot status-closed"></span>
+                Closed
+                <span class="chip-count">3</span>
+              </button>
+            </div>
+
+            <div class="search-field-and-filter">
+              <div class="search-bar">
+                <span class="material-symbols-outlined search-icon">
+                  search
+                </span>
+
+                <input
+                  type="text"
+                  class="search-input"
+                  placeholder="Search tickets..."
+                />
+              </div>
+
+              <div class="filter-and-create-ticket-grp">
+                <div class="filter-options">
+                  <button class="filter-btn">
+                    <span class="material-symbols-outlined">view_list</span>
+                    View
+                  </button>
+
+                  <button class="filter-btn">
+                    <span class="material-symbols-outlined">sort</span>
+                    Sort
+                  </button>
+
+                  <button class="filter-btn">
+                    <span class="material-symbols-outlined">filter_list</span>
+                    Filter
+                  </button>
+                </div>
+
+                <button class="btn btn-primary">
+                  <span class="material-symbols-outlined"> add </span> Create
+                  Ticket
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tickets Table -->
+          <div class="table-container">
+            <table class="tickets-table">
+              <thead>
+                <tr>
+                  <th>
+                    <input type="checkbox" class="checkbox" />
+                  </th>
+                  <th>Ticket ID</th>
+                  <th>Customer</th>
+                  <th>Subject</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Category</th>
+                  <th>Agent</th>
+                  <th>Date Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1024</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-1.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">Sarah Miller</p>
+                        <span class="customer-email">sarah.m@company.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Unable to access dashboard after login
+                      </p>
+                      <p class="subject-preview">
+                        Getting a 404 error when trying to access the main
+                        dashboard...
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-high">High</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-open">Opened</span>
+                  </td>
+
+                  <td>
+                    <span class="category-tag">Technical Issue</span>
+                  </td>
+
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-9.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Bryan</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">20 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1023</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-10.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">John Davis</p>
+                        <span class="customer-email">john.d@startup.io</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Billing discrepancy in last invoice
+                      </p>
+                      <p class="subject-preview">
+                        I noticed an extra charge on my invoice for services I
+                        didn't use...
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-medium">Medium</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-progress"
+                      >In Progress</span
+                    >
+                  </td>
+                  <td>
+                    <span class="category-tag">Billing</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-2.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Olivia</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">19 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1022</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-3.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">Emily Wilson</p>
+                        <span class="customer-email">emily@techcorp.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Request for API rate limit increase
+                      </p>
+                      <p class="subject-preview">
+                        Our application has grown and we need higher API limits
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-normal">Normal</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-open">Opened</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Feature Request</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-4.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Mitchel</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">18 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1021</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">MB</div>
+                      <div class="customer-details">
+                        <p class="customer-name">Michael Brown</p>
+                        <span class="customer-email">m.brown@email.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Password reset email not received
+                      </p>
+                      <p class="subject-preview">
+                        I've tried resetting my password multiple times but no
+                        email arrives
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-high">High</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-resolved">Resolved</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Account</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-6.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Jones</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">17 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1020</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-5.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">Lisa Taylor</p>
+                        <span class="customer-email">lisa.t@design.co</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Feature suggestion: Dark mode support
+                      </p>
+                      <p class="subject-preview">
+                        Would love to see a dark mode option in the application
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-low">Low</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-open">Opened</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Feature Request</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-3.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Michael</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">15 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1019</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-8.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">David Martinez</p>
+                        <span class="customer-email">david@agency.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Integration with Slack not working
+                      </p>
+                      <p class="subject-preview">
+                        The Slack integration stopped sending notifications
+                        yesterday
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-medium">Medium</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-resolved">Resolved</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Technical Issue</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-10.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Sam</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">14 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1018</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">AJ</div>
+                      <div class="customer-details">
+                        <p class="customer-name">Anna Johnson</p>
+                        <span class="customer-email">anna.j@media.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Cannot upload files larger than 10MB
+                      </p>
+                      <p class="subject-preview">
+                        Getting an error when trying to upload larger files
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-normal">Normal</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-progress"
+                      >In Progress</span
+                    >
+                  </td>
+                  <td>
+                    <span class="category-tag">Technical Issue</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-2.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Jade</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">13 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1017</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-7.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">Robert Chen</p>
+                        <span class="customer-email">r.chen@corp.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">
+                        Question about enterprise pricing
+                      </p>
+                      <p class="subject-preview">
+                        We're interested in upgrading to enterprise plan
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-medium">Medium</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-closed">Closed</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Billing</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-5.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Dwane</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">12 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1016</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-10.avif" alt="" />
+                      </div>
+                      <div class="customer-details">
+                        <p class="customer-name">Herbert Stone</p>
+                        <span class="customer-email">herbert.s@startup.io</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">Unable to reset password</p>
+                      <p class="subject-preview">
+                        I was unable to reset my password after mutiple trial
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-low">Low</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-resolved">Resolved</span>
+                  </td>
+                  <td>
+                    <span class="category-tag">Account</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-6.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Ryan</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">11 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="table-row">
+                  <td>
+                    <input type="checkbox" class="checkbox" />
+                  </td>
+                  <td class="ticket-id">#TK-1015</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="avatar">BM</div>
+                      <div class="customer-details">
+                        <p class="customer-name">Brandon Miller</p>
+                        <span class="customer-email">b.miller@jaiz.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="ticket-subject">
+                    <div class="subject-content">
+                      <p class="subject-title">Server system down</p>
+                      <p class="subject-preview">
+                        Operations are on hold due to server downtime during
+                        operation hour
+                      </p>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="priority-badge priority-high">High</span>
+                  </td>
+                  <td>
+                    <span class="status-badge status-progress"
+                      >In Progress</span
+                    >
+                  </td>
+                  <td>
+                    <span class="category-tag">Technical Issue</span>
+                  </td>
+                  <td>
+                    <div class="agent-cell">
+                      <div class="avatar">
+                        <img src="./images/avatar-pic-4.avif" alt="" />
+                      </div>
+
+                      <p class="agent-name">Cynthias</p>
+                    </div>
+                  </td>
+                  <td class="creation-date">10 Sept 2025</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="icon-btn action-btn" title="View invoice">
+                        <span class="material-symbols-outlined">
+                          visibility
+                        </span>
+                      </button>
+                      <button class="icon-btn action-btn" title="Edit invoice">
+                        <span class="material-symbols-outlined">edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <div class="pagination-info">Showing 1-10 of 50 tickets</div>
+            <div class="pagination-controls">
+              <button class="pagination-btn" disabled>Previous</button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn">3</button>
+              <button class="pagination-btn">Next</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="./script/script.js"></script>
+  </body>
+</html>
